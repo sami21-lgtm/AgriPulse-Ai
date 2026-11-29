@@ -1,0 +1,90 @@
+/* AgriPulse platform modes styles. Selectors like #tab10, #side10, .h19-* are AgriPulse specific: rename for other projects. */
+
+/* ===== AgriPulse v20.1 — Android + PC final polish (loads last) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{overscroll-behavior-y:none}
+img,video,canvas,svg{max-width:100%}
+table{max-width:100%}
+/* touch screens (Android phone / tablet): no double-tap zoom delay, no accidental text-select on controls */
+@media (hover:none) and (pointer:coarse){
+  button,a,summary,[role=button],[role=tab],label,select,input[type=checkbox],input[type=radio],input[type=range]{touch-action:manipulation}
+  button,[role=button],[role=tab],nav,nav *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  input,textarea{-webkit-user-select:text;user-select:text}
+  button,[role=button],[role=tab]{min-height:40px}
+}
+/* mouse + keyboard (PC): visible focus ring, slim scrollbars, pointer cursor */
+@media (hover:hover) and (pointer:fine){
+  :focus-visible{outline:2px solid #2f9b63;outline-offset:2px}
+  button,[role=button],[role=tab],summary,select{cursor:pointer}
+  *{scrollbar-width:thin;scrollbar-color:rgba(60,110,80,.45) transparent}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:rgba(60,110,80,.4);border-radius:10px;border:2px solid transparent;background-clip:content-box}
+}
+/* phone held sideways: keep last content clear of the floating bottom bar */
+@media (orientation:landscape) and (max-height:520px) and (max-width:960px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+/* very narrow screens (foldables, 280–340px) */
+@media (max-width:340px){
+  body{font-size:15px}
+  h1{font-size:clamp(20px,7vw,28px)}
+}
+/* huge monitors: stop everything stretching edge to edge */
+@media (min-width:1900px){
+  html{font-size:112.5%}
+}
+
+/* ===== AgriPulse device styles: PC / Android (Material 3) / Apple (iOS) ===== */
+#pf-bar{position:relative;z-index:30;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:5px 10px;background:#0b2416;color:#e8f3ec;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#pf-bar span.pf-l{opacity:.7;margin-right:2px}
+#pf-bar button{all:unset;box-sizing:border-box;cursor:pointer;padding:5px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.22);color:#e8f3ec;font:inherit;-webkit-tap-highlight-color:transparent}
+#pf-bar button[aria-pressed=true]{background:#d9f24a;color:#0b2416;border-color:#d9f24a}
+#pf-bar button:focus-visible{outline:2px solid #d9f24a;outline-offset:2px}
+html[data-platform=android] #pf-bar button{border-radius:8px}
+html[data-platform=apple] #pf-bar button{border-radius:8px;border-width:.5px}
+@media(max-width:380px){#pf-bar span.pf-l{display:none}#pf-bar button{padding:5px 9px}}
+html[data-platform=android],html[data-platform=apple]{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+
+/* ================= PC : mouse, hover, keyboard ================= */
+html[data-platform=pc] a,html[data-platform=pc] button,html[data-platform=pc] [role=button],html[data-platform=pc] summary{cursor:pointer}
+html[data-platform=pc] :is(.h19-tile,.h19-st,.h19-ct,.h19-card,.h19-lnk,.card){transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+html[data-platform=pc] :is(.h19-tile,.h19-st,.h19-ct,.h19-card):hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(8,40,22,.18)}
+html[data-platform=pc] button:hover:not(:disabled),html[data-platform=pc] #side10 a:hover{filter:brightness(1.07)}
+html[data-platform=pc] :focus-visible{outline:2px solid #1f6b43;outline-offset:2px}
+
+/* ================= ANDROID : Material 3 ================= */
+html[data-platform=android][data-pf-font]{--f10:Roboto,"Noto Sans","Noto Sans Bengali","Anek Bangla","Hind Siliguri",system-ui,sans-serif!important}
+html[data-platform=android] :is(.h19-card,.card){border-radius:16px!important;box-shadow:0 1px 2px rgba(0,0,0,.22),0 3px 8px rgba(0,0,0,.10)!important;border-color:transparent!important}
+html[data-platform=android] .h19-hero{border-radius:24px!important}
+html[data-platform=android] .h19-zone{border-radius:20px!important}
+html[data-platform=android] :is(.h19-tile,.h19-st,.h19-ct){border-radius:12px!important;box-shadow:0 1px 2px rgba(0,0,0,.20),0 2px 6px rgba(0,0,0,.08)!important;border-color:transparent!important}
+html[data-platform=android] #tab10{left:0!important;right:0!important;bottom:0!important;width:auto!important;margin:0!important;border-radius:0!important;border:0!important;background:var(--t-card2,#f3f5f1)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 -1px 0 rgba(0,0,0,.06),0 -4px 14px rgba(0,0,0,.12)!important;padding-top:10px!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important}
+html[data-platform=android] #tab10 :is(a,button):not(:nth-child(3)){background:transparent!important;box-shadow:none!important;font-size:12px!important;font-weight:600!important;gap:4px!important}
+html[data-platform=android] #tab10 :is(a,button):not(:nth-child(3)) svg{box-sizing:content-box!important;width:24px!important;height:24px!important;padding:4px 18px!important;border-radius:16px!important;transition:background-color .2s ease}
+html[data-platform=android] #tab10 a.on svg{background:rgba(47,155,99,.26)!important}
+html[data-platform=android] #vx-fab{border-radius:16px!important;box-shadow:0 3px 5px rgba(0,0,0,.20),0 6px 14px rgba(0,0,0,.20)!important}
+html[data-platform=android] .seg{border-radius:20px}
+html[data-platform=android] .seg button{border-radius:16px}
+html[data-platform=android] .srch{border-radius:28px}
+html[data-platform=android] :is(button,a.btn,.btn,.h19-lnk,.h19-ask,.ask10,#tab10 a,.h19-tile,.h19-ct):active{background-image:radial-gradient(circle at var(--rx,50%) var(--ry,50%),rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 45%,transparent 46%)!important}
+
+/* ================= APPLE : iOS ================= */
+html[data-platform=apple][data-pf-font]{--f10:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","Segoe UI","Anek Bangla","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif!important}
+html[data-platform=apple] :is(.h19-card,.card){border-radius:22px!important;box-shadow:none!important;border:.5px solid rgba(60,60,67,.22)!important}
+html[data-platform=apple] .h19-hero{border-radius:26px!important}
+html[data-platform=apple] .h19-zone{border-radius:22px!important}
+html[data-platform=apple] :is(.h19-tile,.h19-st,.h19-ct){border-radius:20px!important;box-shadow:none!important;border:.5px solid rgba(60,60,67,.20)!important}
+html[data-platform=apple] :is(h1,h2,h3){letter-spacing:-.02em}
+html[data-platform=apple] #tab10{left:0!important;right:0!important;bottom:0!important;width:auto!important;margin:0!important;border-radius:0!important;border:0!important;border-top:.5px solid rgba(60,60,67,.30)!important;box-shadow:none!important;opacity:1;-webkit-backdrop-filter:saturate(180%) blur(24px)!important;backdrop-filter:saturate(180%) blur(24px)!important;padding-top:6px!important;padding-bottom:max(6px,env(safe-area-inset-bottom))!important}
+html[data-platform=apple] #tab10 :is(a,button):not(:nth-child(3)){background:transparent!important;box-shadow:none!important;font-size:10px!important;font-weight:500!important;gap:2px!important}
+html[data-platform=apple] #tab10 a.on{color:#2f9b63!important}
+html[data-platform=apple] #tab10 a.on svg{color:#2f9b63!important}
+html[data-platform=apple] #vx-fab{box-shadow:0 2px 10px rgba(0,0,0,.18)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(215,242,58,.9)!important}
+html[data-platform=apple] #vx-fab span{display:none!important}
+html[data-platform=apple] #vx-fab{padding:12px!important}
+html[data-platform=apple] .seg{border-radius:10px;padding:2px}
+html[data-platform=apple] .seg button{border-radius:8px}
+html[data-platform=apple] .srch{border-radius:12px}
+html[data-platform=apple] :is(.btn,.btn12,.h19-lnk,.h19-ask,.ask10){border-radius:14px!important}
+html[data-platform=apple] :is(button,a):active{opacity:.55;transition:opacity .08s}
+html[data-platform=apple] :is(input,textarea,select){font-size:max(16px,1em)}

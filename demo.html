@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Platform modes demo</title>
+<link rel="stylesheet" href="platform-modes.css">
+<script src="platform-modes.js"></script>
+<style>
+body{font-family:system-ui,sans-serif;margin:0}
+#side{display:block;position:fixed;left:0;top:34px;bottom:0;width:200px;background:#e6efe9;padding:12px}
+#tabbar{display:none;position:fixed;left:0;right:0;bottom:0;background:#e6efe9;padding:14px;text-align:center}
+main{padding:20px 20px 80px 220px}
+@media (max-width:960px){#side{display:none}#tabbar{display:block}main{padding:20px 20px 80px}}
+</style></head><body>
+<aside id="side">Sidebar (PC layout)</aside>
+<main><h1>Demo</h1><p>Mode: <b id="m"></b></p>
+<script>function s(){m.textContent=__apPlatform.get()}s();document.addEventListener("ap-platform",s)</script></main>
+<nav id="tabbar">Bottom tab bar (phone layout)</nav>
+</body></html>
